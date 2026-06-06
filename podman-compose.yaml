@@ -1,0 +1,24 @@
+services:
+  obsidian:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: obsidian-lite:latest
+    restart: unless-stopped
+    networks:
+      - obsnet
+    ports:
+      - "127.0.0.1:5901:5901"
+    volumes:
+      - ./vault:/home/obsidian/vault:Z
+      - ./config:/home/obsidian/.config/obsidian:Z
+    environment:
+      - DISPLAY=:1
+
+networks:
+  obsnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.60.0.0/24
+
